@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 東歐冬日旅誌 | 1/17–1/31 行程統整</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Noto Serif TC, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F6F2',
+            parchment: '#EFECE6',
+            midnight: '#1E2A3A',
+            midnightLight: '#2C3D52',
+            mist: '#64748B',
+            bronze: '#B89352',
+            bronzeLight: '#F4EDE1',
+            borderWarm: '#E5E0D8',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F6F2;
+      color: #1E2A3A;
+      font-family: 'Noto Sans TC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 隱藏橫向捲軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 時間軸垂直線 */
+    .timeline-line {
+      position: absolute;
+      left: 19px;
+      top: 12px;
+      bottom: 12px;
+      width: 1.5px;
+      background: linear-gradient(to bottom, #D6CFC3, #E5E0D8);
+    }
+
+    /* 淡入動畫 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+
+    /* 列印專用樣式 (@media print) */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #1E2A3A !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-export-area {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 11px;
+      }
+      th, td {
+        border: 1px solid #D6CFC3 !important;
+        padding: 6px 8px !important;
+      }
+      thead {
+        background-color: #F8F6F2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-bronze/20 selection:text-midnight">
+
+  <!-- 頂部導覽列 -->
+  <header class="no-print sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-borderWarm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- 品牌標題 -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-midnight text-cream flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5 text-bronze" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wide text-midnight">東歐冬日旅誌</h1>
+            <span class="hidden sm:inline-block text-xs font-medium px-2 py-0.5 rounded-full bg-bronzeLight text-bronze border border-bronze/25">2027.01.17 – 01.31</span>
+          </div>
+          <p class="text-xs text-mist flex items-center gap-1.5 mt-0.5">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+            <span id="sync-status">連線同步中...</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 右側操作按鈕 -->
+      <div class="flex items-center gap-2">
+        <button id="btn-open-export" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-midnight bg-white border border-borderWarm hover:border-bronze hover:text-bronze transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="hidden sm:inline">匯出完整行程表</span>
+          <span class="sm:hidden">匯出</span>
+        </button>
+        <button id="btn-open-add" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium text-cream bg-midnight hover:bg-midnightLight transition shadow-sm">
+          <svg class="w-4 h-4 text-bronze" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>新增安排</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 橫向日期導覽列 -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-3">
+      <div id="date-nav" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+        <!-- 由 JS 動態產生「全部日期總覽」與 1/17 ~ 1/31 -->
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="no-print flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- 篩選與快捷工具列 -->
+    <section id="filter-bar" class="mb-6 bg-white rounded-2xl border border-borderWarm p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-medium text-mist mr-1">篩選：</span>
+        <!-- 預訂人篩選 -->
+        <select id="filter-booker" class="text-sm bg-cream border border-borderWarm rounded-xl px-3 py-1.5 text-midnight focus:outline-none focus:border-bronze">
+          <option value="ALL">所有預訂人</option>
+        </select>
+        <!-- 類別篩選 -->
+        <select id="filter-category" class="text-sm bg-cream border border-borderWarm rounded-xl px-3 py-1.5 text-midnight focus:outline-none focus:border-bronze">
+          <option value="ALL">所有類別</option>
+          <option value="hotel">🏨 飯店住宿</option>
+          <option value="flight">✈️ 機票航班</option>
+          <option value="transport">🚆 跨國/市區交通</option>
+          <option value="activity">🏛️ 景點活動</option>
+          <option value="food">🍽️ 餐廳美食</option>
+          <option value="other">📌 其他事項</option>
+        </select>
+        <button id="btn-reset-filter" type="button" class="hidden text-xs text-bronze hover:underline px-2 py-1">清除篩選</button>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-mist">
+        <span id="summary-stats">共 0 筆行程 · 0 筆住宿</span>
+        <button id="btn-clear-all" type="button" class="hidden text-xs text-rose-600/80 hover:text-rose-700 hover:underline">清空資料</button>
+      </div>
+    </section>
+
+    <!-- 行程主視圖容器 -->
+    <div id="itinerary-container" class="space-y-8">
+      <!-- 由 JS 動態渲染 -->
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="no-print py-6 text-center text-xs text-mist border-t border-borderWarm/60 mt-10">
+    <p class="font-serif tracking-wider text-midnight/70">EASTERN EUROPE JOURNEY · JAN 17 – 31, 2027</p>
+    <p class="mt-1">群組即時協作 · 每次編輯皆自動同步給所有旅伴</p>
+  </footer>
+
+  <!-- ==================== 新增 / 編輯 Modal ==================== -->
+  <div id="modal-form" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-midnight/45 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl border border-borderWarm overflow-hidden my-auto animate-fade-in">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-cream border-b border-borderWarm flex items-center justify-between">
+        <h2 id="modal-form-title" class="font-serif text-lg font-bold text-midnight">新增行程安排</h2>
+        <button type="button" id="btn-close-form" class="p-1.5 rounded-lg text-mist hover:text-midnight hover:bg-parchment transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 類型切換 Tabs (新增時可切換) -->
+      <div id="form-type-tabs" class="px-6 pt-4">
+        <div class="grid grid-cols-2 bg-cream p-1 rounded-xl border border-borderWarm">
+          <button type="button" id="tab-item" class="py-2 text-sm font-medium rounded-lg transition bg-midnight text-cream shadow-xs">
+            一般行程（機票/交通/景點）
+          </button>
+          <button type="button" id="tab-hotel" class="py-2 text-sm font-medium rounded-lg transition text-mist hover:text-midnight">
+            跨日飯店住宿
+          </button>
+        </div>
+      </div>
+
+      <!-- 表單內容 -->
+      <form id="entry-form" class="p-6 space-y-4">
+        <input type="hidden" id="edit-id" value="" />
+        <input type="hidden" id="edit-mode-type" value="item" />
+
+        <!-- 一般行程欄位區塊 -->
+        <div id="fields-item" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-mist mb-1">日期 *</label>
+              <select id="item-date" class="w-full rounded-xl border border-borderWarm bg-cream/50 px-3 py-2.5 text-sm text-midnight focus:outline-none focus:border-bronze focus:bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-mist mb-1">時間（選填）</label>
+              <input type="time" id="item-time" class="w-full rounded-xl border border-borderWarm bg-cream/50 px-3 py-2.5 text-sm text-midnight focus:outline-none focus:border-bronze focus:bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-mist mb-1">類別 *</label>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" id="category-picker">
+              <!-- 由 JS 控制選取狀態 -->
+              <button type="button" data-cat="flight" class="cat-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-xs font-medium transition">
+                <span class="text-base mb-0.5">✈️</span>機票
+              </button>
+              <button type="button" data-cat="transport" class="cat-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-xs font-medium transition">
+                <span class="text-base mb-0.5">🚆</span>交通
+              </button>
+              <button type="button" data-cat="activity" class="cat-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-xs font-medium transition">
+                <span class="text-base mb-0.5">🏛️</span>景點
+              </button>
+              <button type="button" data-cat="food" class="cat-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-xs font-medium transition">
+                <span class="text-base mb-0.5">🍽️</span>美食
+              </button>
+              <button type="button" data-cat="other" class="cat-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-xs font-medium transition">
+                <span class="text-base mb-0.5">📌</span>其他
+              </button>
+            </div>
+            <input type="hidden" id="item-category" value="activity" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-mist mb-1">項目名稱 *</label>
+            <input type="text" id="item-title" placeholder="例如：長榮航空 BR65 台北 → 維也納、美泉宮導覽" class="w-full rounded-xl border border-borderWarm bg-cream/50 px-3.5 py-2.5 text-sm text-midnight focus:outline-none focus:border-bronze focus:bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-mist mb-1">詳細資訊 / 訂位代號 / 連結（可貼上多行文字）</label>
+            <textarea id="item-details" rows="3" placeholder="可貼上航班時間、訂票代號、集合地點、Google Maps 連結或備註..." class="w-full rounded-xl border border-borderWarm bg-cream/50 px-3.5 py-2.5 text-sm text-midnight focus:outline-none focus:border-bronze focus:bg-white"></textarea>
+          </div>
+        </div>
+
+        <!-- 跨日飯店欄位區塊 -->
+        <div id="fields-hotel" class="space-y-4 hidden">
+          <div class="p-3 rounded-xl bg-bronzeLight/70 border border-bronze/25 text-xs text-midnight/80 leading-relaxed">
+            💡 選擇入住與退房日期後，系統會自動將此飯店同步顯示在住宿期間的每一天頂部，並在退房日貼心提醒。
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-mist mb-1">入住日期 (Check-in) *</label>
+              <select id="hotel-checkin" class="w-full rounded-xl border border-borderWarm bg-cream/50 px-3 py-2.5 text-sm text-midnight focus:outline-none focus:border-bronze focus:bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-mist mb-1">退房日期 (Check-out) *</label>
+              <select id="hotel-checkout" class="w-full rounded-xl border border-borderWarm bg-cream/50 px-3 py-2.5 text-sm text-midnight focus:outline-none focus:border-bronze focus:bg-white"></select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-mist mb-1">飯店名稱 *</label>
+            <input type="text" id="hotel-name" placeholder="例如：Hotel Sacher Wien / 布拉格老城精品飯店" class="w-full rounded-xl border border-borderWarm bg-cream/50 px-3.5 py-2.5 text-sm text-midnight focus:outline-none focus:border-bronze focus:bg-white" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-mist mb-1">訂房代號 / 平台</label>
+              <input type="text" id="hotel-code" placeholder="例如：Booking #4829103" class="w-full rounded-xl border border-borderWarm bg-cream/50 px-3.5 py-2.5 text-sm text-midnight focus:outline-none focus:border-bronze focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-mist mb-1">地址 / 區域</label>
+              <input type="text" id="hotel-address" placeholder="例如：維也納第一區 / 近中央車站" class="w-full rounded-xl border border-borderWarm bg-cream/50 px-3.5 py-2.5 text-sm text-midnight focus:outline-none focus:border-bronze focus:bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-mist mb-1">備註（含早餐、入住時間、網址等）</label>
+            <textarea id="hotel-notes" rows="2" placeholder="例如：15:00 可入住、含雙人早餐、已刷卡付清..." class="w-full rounded-xl border border-borderWarm bg-cream/50 px-3.5 py-2.5 text-sm text-midnight focus:outline-none focus:border-bronze focus:bg-white"></textarea>
+          </div>
+        </div>
+
+        <!-- 共用：預訂人 / 負責人欄位 -->
+        <div class="pt-2 border-t border-borderWarm/70">
+          <label class="block text-xs font-medium text-mist mb-1">預訂人 / 負責人 *</label>
+          <input type="text" id="entry-booker" placeholder="輸入名字，例如：小明、Amber" class="w-full rounded-xl border border-borderWarm bg-cream/50 px-3.5 py-2.5 text-sm text-midnight focus:outline-none focus:border-bronze focus:bg-white" />
+          <!-- 快捷預訂人選項 -->
+          <div id="booker-quick-picks" class="flex flex-wrap gap-1.5 mt-2"></div>
+        </div>
+
+        <!-- 表單錯誤訊息 -->
+        <p id="form-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+
+        <!-- 按鈕列 -->
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="btn-delete-entry" class="hidden px-3.5 py-2 rounded-xl text-sm font-medium text-rose-600 hover:bg-rose-50 transition">
+            刪除此筆
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" id="btn-cancel-form" class="px-4 py-2 rounded-xl text-sm font-medium text-mist hover:bg-parchment transition">取消</button>
+            <button type="submit" id="btn-submit-form" class="px-5 py-2 rounded-xl text-sm font-medium text-cream bg-midnight hover:bg-midnightLight transition shadow-sm">
+              儲存安排
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 匯出完整行程表 Modal ==================== -->
+  <div id="modal-export" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-midnight/50 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl border border-borderWarm overflow-hidden my-auto max-h-[92vh] flex flex-col animate-fade-in">
+      <!-- Header -->
+      <div class="px-6 py-4 bg-cream border-b border-borderWarm flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div>
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-midnight">完整行程表預覽與匯出</h2>
+          <p class="text-xs text-mist mt-0.5">2027/01/17（日）– 2027/01/31（日）· 共 15 天</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-copy-text" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-borderWarm text-midnight hover:border-bronze hover:text-bronze transition">
+            📋 複製文字 (LINE)
+          </button>
+          <button type="button" id="btn-download-csv" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-borderWarm text-midnight hover:border-bronze hover:text-bronze transition">
+            📊 下載 CSV
+          </button>
+          <button type="button" id="btn-print-pdf" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-midnight text-cream hover:bg-midnightLight transition shadow-sm">
+            🖨️ 列印 / 另存 PDF
+          </button>
+          <button type="button" id="btn-close-export" class="p-1.5 rounded-lg text-mist hover:text-midnight hover:bg-parchment transition ml-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 預覽表格區 -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 bg-white">
+        <div id="export-table-preview">
+          <!-- 由 JS 產生完整表格 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 專供列印 PDF 使用的隱藏容器 -->
+  <div id="print-export-area" class="hidden"></div>
+
+  <!-- ==================== 自訂確認視窗 Modal ==================== -->
+  <div id="modal-confirm" class="no-print fixed inset-0 z-[60] hidden items-center justify-center bg-midnight/45 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-borderWarm p-6 animate-fade-in">
+      <h3 id="confirm-title" class="font-serif text-lg font-bold text-midnight mb-2">確認操作</h3>
+      <p id="confirm-message" class="text-sm text-mist leading-relaxed mb-5"></p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="btn-confirm-cancel" class="px-4 py-2 rounded-xl text-sm font-medium text-mist hover:bg-parchment transition">取消</button>
+        <button type="button" id="btn-confirm-ok" class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-rose-600 hover:bg-rose-700 transition">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div id="toast" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-midnight text-cream text-sm shadow-lg border border-bronze/30">
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ==================== JavaScript & Firebase 邏輯 ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==========================================
+    // 1. 固定日期定義：2027/01/17 (日) ~ 2027/01/31 (日)
+    // ==========================================
+    const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
+    const TRIP_DATES = [];
+    for (let day = 17; day <= 31; day++) {
+      const dateStr = `2027-01-${String(day).padStart(2, '0')}`;
+      const d = new Date(`${dateStr}T00:00:00`);
+      TRIP_DATES.push({
+        date: dateStr,
+        dayNum: day - 16, // Day 1 ~ Day 15
+        shortLabel: `1/${day}`,
+        weekday: WEEKDAYS[d.getDay()],
+        fullLabel: `1/${day} (${WEEKDAYS[d.getDay()]})`,
+      });
+    }
+
+    // 退房日期選項（包含 2/1 以防最後一晚住宿退房）
+    const CHECKOUT_DATES = [
+      ...TRIP_DATES,
+      { date: '2027-02-01', dayNum: 16, shortLabel: '2/1', weekday: '一', fullLabel: '2/1 (一)' }
+    ];
+
+    const CATEGORY_META = {
+      flight:    { label: '機票航班', icon: '✈️', badgeClass: 'bg-sky-50 text-sky-800 border-sky-200' },
+      transport: { label: '跨國/市區交通', icon: '🚆', badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200' },
+      activity:  { label: '景點活動', icon: '🏛️', badgeClass: 'bg-amber-50 text-amber-800 border-amber-200' },
+      food:      { label: '餐廳美食', icon: '🍽️', badgeClass: 'bg-rose-50 text-rose-800 border-rose-200' },
+      other:     { label: '其他事項', icon: '📌', badgeClass: 'bg-slate-100 text-slate-700 border-slate-200' },
+    };
+
+    // ==========================================
+    // 2. 應用程式狀態
+    // ==========================================
+    let state = {
+      items: [],          // 一般行程
+      hotels: [],         // 跨日飯店
+      selectedDate: 'ALL', // 'ALL' 或 '2027-01-17' ~ '2027-01-31'
+      filterBooker: 'ALL',
+      filterCategory: 'ALL',
+      useCloud: false,
+      currentUser: null,
+      isLoading: true,
+    };
+
+    let db = null;
+    let auth = null;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'eastern-europe-2027';
+
+    // ==========================================
+    // 3. 工具函式
+    // ==========================================
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 將純文字中的網址轉為可點擊連結（先 escape 防 XSS）
+    function linkifyText(text) {
+      const escaped = escapeHtml(text);
+      const urlRegex = /(https?:\/\/[^\s<]+)/g;
+      return escaped.replace(urlRegex, (url) => {
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-bronze underline decoration-bronze/50 hover:text-midnight break-all">${url}</a>`;
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('modal-confirm');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const btnOk = document.getElementById('btn-confirm-ok');
+      const btnCancel = document.getElementById('btn-confirm-cancel');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        btnOk.onclick = null;
+        btnCancel.onclick = null;
+      };
+
+      btnCancel.onclick = cleanup;
+      btnOk.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    function getAllBookers() {
+      const set = new Set();
+      state.items.forEach(i => { if (i.booker && i.booker.trim()) set.add(i.booker.trim()); });
+      state.hotels.forEach(h => { if (h.booker && h.booker.trim()) set.add(h.booker.trim()); });
+      return Array.from(set).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+    }
+
+    function getDateShort(dateStr) {
+      const found = CHECKOUT_DATES.find(d => d.date === dateStr);
+      return found ? found.shortLabel : dateStr;
+    }
+
+    function getNightsCount(checkIn, checkOut) {
+      const d1 = new Date(`${checkIn}T00:00:00`);
+      const d2 = new Date(`${checkOut}T00:00:00`);
+      return Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
+    }
+
+    function getNightIndex(currentDate, checkIn) {
+      const d1 = new Date(`${checkIn}T00:00:00`);
+      const d2 = new Date(`${currentDate}T00:00:00`);
+      return Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+    }
+
+    // ==========================================
+    // 4. Firebase 初始化與即時同步
+    // ==========================================
+    function setSyncStatus(text, colorClass) {
+      document.getElementById('sync-status').textContent = text;
+      const dot = document.getElementById('sync-dot');
+      dot.className = `w-2 h-2 rounded-full inline-block ${colorClass}`;
+    }
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          throw new Error('No firebase config found, fallback to memory mode');
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+        state.useCloud = true;
+
+        // RULE 3: 先執行登入，再進行 Firestore 監聽
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          state.currentUser = user;
+          if (user) {
+            setSyncStatus('群組即時同步中', 'bg-emerald-500');
+            subscribeFirestore();
+          }
+        });
+      } catch (err) {
+        console.warn('使用本機預覽模式:', err.message);
+        state.useCloud = false;
+        state.isLoading = false;
+        setSyncStatus('本機預覽模式（未連線雲端）', 'bg-amber-400');
+        renderAll();
+      }
+    }
+
+    function subscribeFirestore() {
+      if (!state.currentUser || !db) return;
+
+      // RULE 1: 嚴格路徑 /artifacts/{appId}/public/data/{collectionName}
+      // RULE 2: 不使用複雜查詢，於記憶體中排序
+      const itemsCol = collection(db, 'artifacts', appId, 'public', 'data', 'itinerary_items');
+      const hotelsCol = collection(db, 'artifacts', appId, 'public', 'data', 'hotel_stays');
+
+      let itemsLoaded = false;
+      let hotelsLoaded = false;
+
+      onSnapshot(
+        itemsCol,
+        (snapshot) => {
+          state.items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          itemsLoaded = true;
+          if (itemsLoaded && hotelsLoaded) state.isLoading = false;
+          renderAll();
+        },
+        (error) => {
+          console.error('監聽行程失敗:', error);
+          setSyncStatus('同步發生錯誤', 'bg-rose-500');
+        }
+      );
+
+      onSnapshot(
+        hotelsCol,
+        (snapshot) => {
+          state.hotels = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          hotelsLoaded = true;
+          if (itemsLoaded && hotelsLoaded) state.isLoading = false;
+          renderAll();
+        },
+        (error) => {
+          console.error('監聽飯店失敗:', error);
+          setSyncStatus('同步發生錯誤', 'bg-rose-500');
+        }
+      );
+    }
+
+    // ==========================================
+    // 5. CRUD 資料操作（支援雲端與本機降級）
+    // ==========================================
+    async function saveItem(data, editId = null) {
+      if (state.useCloud) {
+        if (!state.currentUser) return;
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'itinerary_items');
+        if (editId) {
+          await updateDoc(doc(colRef, editId), { ...data, updatedAt: Date.now() });
+        } else {
+          await addDoc(colRef, { ...data, createdAt: Date.now() });
+        }
+      } else {
+        if (editId) {
+          state.items = state.items.map(i => i.id === editId ? { ...i, ...data } : i);
+        } else {
+          state.items.push({ id: 'local_' + Date.now() + Math.random(), ...data, createdAt: Date.now() });
+        }
+        renderAll();
+      }
+    }
+
+    async function deleteItem(id) {
+      if (state.useCloud) {
+        if (!state.currentUser) return;
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'itinerary_items', id);
+        await deleteDoc(docRef);
+      } else {
+        state.items = state.items.filter(i => i.id !== id);
+        renderAll();
+      }
+    }
+
+    async function saveHotel(data, editId = null) {
+      if (state.useCloud) {
+        if (!state.currentUser) return;
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'hotel_stays');
+        if (editId) {
+          await updateDoc(doc(colRef, editId), { ...data, updatedAt: Date.now() });
+        } else {
+          await addDoc(colRef, { ...data, createdAt: Date.now() });
+        }
+      } else {
+        if (editId) {
+          state.hotels = state.hotels.map(h => h.id === editId ? { ...h, ...data } : h);
+        } else {
+          state.hotels.push({ id: 'hotel_' + Date.now() + Math.random(), ...data, createdAt: Date.now() });
+        }
+        renderAll();
+      }
+    }
+
+    async function deleteHotel(id) {
+      if (state.useCloud) {
+        if (!state.currentUser) return;
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'hotel_stays', id);
+        await deleteDoc(docRef);
+      } else {
+        state.hotels = state.hotels.filter(h => h.id !== id);
+        renderAll();
+      }
+    }
+
+    async function loadSampleData() {
+      const sampleHotels = [
+        {
+          name: 'Hotel Altstadt Vienna（維也納老城精品飯店）',
+          checkIn: '2027-01-18',
+          checkOut: '2027-01-20',
+          booker: '小明',
+          bookingCode: 'Booking #8849201',
+          address: 'Kirchengasse 41, 1070 Wien（藝術區）',
+          notes: '15:00 入住，含歐陸自助早餐。已預付訂金。'
+        },
+        {
+          name: 'BoHo Prague Hotel（布拉格波西米亞飯店）',
+          checkIn: '2027-01-20',
+          checkOut: '2027-01-23',
+          booker: 'Amber',
+          bookingCode: 'Agoda #5510924',
+          address: 'Senovážná 4, 布拉格老城區',
+          notes: '距離火車站步行 8 分鐘，可免費寄放行李。'
+        }
+      ];
+
+      const sampleItems = [
+        {
+          date: '2027-01-17',
+          time: '23:30',
+          category: 'flight',
+          title: '長榮航空 BR65 台北 (TPE) → 維也納 (VIE)',
+          details: '訂位代號：6K9M2P\n第二航廈報到，預計 1/18 06:35 抵達維也納國際機場。',
+          booker: '小華'
+        },
+        {
+          date: '2027-01-18',
+          time: '08:00',
+          category: 'transport',
+          title: 'CAT 機場快線前往維也納市區',
+          details: '於機場大廳搭乘綠色快線至 Wien Mitte 站，車程 16 分鐘。',
+          booker: '小華'
+        },
+        {
+          date: '2027-01-18',
+          time: '13:30',
+          category: 'activity',
+          title: '美泉宮 (Schönbrunn Palace) 皇宮導覽',
+          details: '已預約 Grand Tour 語音導覽門票，請提前 15 分鐘入場。\nhttps://www.schoenbrunn.at',
+          booker: 'Amber'
+        },
+        {
+          date: '2027-01-18',
+          time: '18:30',
+          category: 'food',
+          title: 'Figlmüller 百年炸豬排晚餐',
+          details: '訂位大名：Ming Lin（4 位），已確認訂位。',
+          booker: '小明'
+        },
+        {
+          date: '2027-01-19',
+          time: '10:00',
+          category: 'activity',
+          title: '聖史蒂芬大教堂 & 維也納老城漫步',
+          details: '順路造訪中央咖啡館 (Café Central) 喝維也納咖啡。',
+          booker: 'Amber'
+        },
+        {
+          date: '2027-01-20',
+          time: '10:10',
+          category: 'transport',
+          title: 'ÖBB Railjet 跨國火車：維也納 → 布拉格',
+          details: '維也納中央車站 (Wien Hbf) 發車，14:15 抵達布拉格總站。\n車票代號：OBB-77412（第 24 車廂 41-44 號）',
+          booker: '小華'
+        }
+      ];
+
+      try {
+        for (const h of sampleHotels) await saveHotel(h);
+        for (const i of sampleItems) await saveItem(i);
+        showToast('已載入東歐範例行程！');
+      } catch (e) {
+        console.error(e);
+        showToast('載入範例時發生錯誤');
+      }
+    }
+
+    async function clearAllData() {
+      if (state.useCloud) {
+        if (!state.currentUser) return;
+        const batch = writeBatch(db);
+        state.items.forEach(i => {
+          batch.delete(doc(db, 'artifacts', appId, 'public', 'data', 'itinerary_items', i.id));
+        });
+        state.hotels.forEach(h => {
+          batch.delete(doc(db, 'artifacts', appId, 'public', 'data', 'hotel_stays', h.id));
+        });
+        await batch.commit();
+      } else {
+        state.items = [];
+        state.hotels = [];
+        renderAll();
+      }
+      showToast('已清空所有行程資料');
+    }
+
+    // ==========================================
+    // 6. 畫面渲染邏輯
+    // ==========================================
+    function renderAll() {
+      renderDateNav();
+      renderFilterOptions();
+      renderItinerary();
+    }
+
+    function renderDateNav() {
+      const nav = document.getElementById('date-nav');
+      const isAll = state.selectedDate === 'ALL';
+
+      let html = `
+        <button type="button" data-date="ALL"
+          class="date-tab shrink-0 px-3.5 py-2 rounded-xl border text-left transition flex flex-col justify-center ${
+            isAll
+              ? 'bg-midnight text-cream border-midnight shadow-sm'
+              : 'bg-white text-midnight border-borderWarm hover:border-bronze'
+          }">
+          <span class="text-xs font-semibold tracking-wide">全部總覽</span>
+          <span class="text-[11px] ${isAll ? 'text-bronze' : 'text-mist'} mt-0.5">15 天完整</span>
+        </button>
+      `;
+
+      TRIP_DATES.forEach(d => {
+        const dayItemsCount = state.items.filter(i => i.date === d.date).length;
+        const hasHotel = state.hotels.some(h => d.date >= h.checkIn && d.date < h.checkOut);
+        const active = state.selectedDate === d.date;
+
+        html += `
+          <button type="button" data-date="${d.date}"
+            class="date-tab shrink-0 min-w-[76px] px-3 py-2 rounded-xl border text-center transition flex flex-col items-center ${
+              active
+                ? 'bg-midnight text-cream border-midnight shadow-sm'
+                : 'bg-white text-midnight border-borderWarm hover:border-bronze'
+            }">
+            <span class="text-[10px] uppercase tracking-wider ${active ? 'text-bronze' : 'text-mist'}">Day ${d.dayNum}</span>
+            <span class="text-sm font-semibold mt-0.5">${d.shortLabel} <span class="text-xs font-normal opacity-80">${d.weekday}</span></span>
+            <div class="flex items-center gap-1 mt-1">
+              <span class="text-[10px] px-1.5 py-0.2 rounded-full ${
+                active ? 'bg-white/15 text-cream' : 'bg-cream text-mist'
+              }">${dayItemsCount} 項</span>
+              ${hasHotel ? `<span class="w-1.5 h-1.5 rounded-full bg-bronze" title="當晚有住宿"></span>` : ''}
+            </div>
+          </button>
+        `;
+      });
+
+      nav.innerHTML = html;
+
+      nav.querySelectorAll('.date-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDate = btn.dataset.date;
+          renderAll();
+        });
+      });
+    }
+
+    function renderFilterOptions() {
+      const bookerSelect = document.getElementById('filter-booker');
+      const bookers = getAllBookers();
+      const currentVal = state.filterBooker;
+
+      bookerSelect.innerHTML = `<option value="ALL">所有預訂人 (${bookers.length})</option>` +
+        bookers.map(b => `<option value="${escapeHtml(b)}" ${b === currentVal ? 'selected' : ''}>預訂人：${escapeHtml(b)}</option>`).join('');
+
+      document.getElementById('summary-stats').textContent = `共 ${state.items.length} 筆行程 · ${state.hotels.length} 筆住宿`;
+
+      const hasFilter = state.filterBooker !== 'ALL' || state.filterCategory !== 'ALL';
+      document.getElementById('btn-reset-filter').classList.toggle('hidden', !hasFilter);
+
+      const hasData = state.items.length > 0 || state.hotels.length > 0;
+      document.getElementById('btn-clear-all').classList.toggle('hidden', !hasData);
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById('itinerary-container');
+
+      if (state.isLoading) {
+        container.innerHTML = `
+          <div class="py-20 text-center text-mist">
+            <div class="w-8 h-8 border-2 border-bronze border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+            <p class="text-sm">正在同步東歐行程資料...</p>
+          </div>
+        `;
+        return;
+      }
+
+      // 初始空白引導狀態
+      if (state.items.length === 0 && state.hotels.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-borderWarm p-8 sm:p-12 text-center max-w-xl mx-auto shadow-sm animate-fade-in">
+            <div class="w-16 h-16 rounded-2xl bg-bronzeLight text-bronze flex items-center justify-center mx-auto mb-5">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+              </svg>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-midnight mb-2">開始規劃你們的東歐之旅</h2>
+            <p class="text-sm text-mist leading-relaxed mb-6">
+              目前尚未有任何行程。直接將網址傳到群組，大家就能各自填寫負責預訂的機票、跨日飯店與景點，系統會自動依時間軸統整並同步。
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button type="button" id="btn-empty-add" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-midnight text-cream text-sm font-medium hover:bg-midnightLight transition shadow-sm">
+                ＋ 新增第一筆安排
+              </button>
+              <button type="button" id="btn-load-sample" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cream border border-borderWarm text-midnight text-sm font-medium hover:border-bronze hover:text-bronze transition">
+                ✨ 載入東歐範例行程
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('btn-empty-add').addEventListener('click', () => openFormModal('item'));
+        document.getElementById('btn-load-sample').addEventListener('click', loadSampleData);
+        return;
+      }
+
+      const datesToRender = state.selectedDate === 'ALL'
+        ? TRIP_DATES
+        : TRIP_DATES.filter(d => d.date === state.selectedDate);
+
+      let html = '';
+
+      datesToRender.forEach(dayObj => {
+        // 篩選當日飯店（入住中）
+        const activeHotels = state.hotels.filter(h => {
+          const inRange = dayObj.date >= h.checkIn && dayObj.date < h.checkOut;
+          if (!inRange) return false;
+          if (state.filterBooker !== 'ALL' && h.booker !== state.filterBooker) return false;
+          if (state.filterCategory !== 'ALL' && state.filterCategory !== 'hotel') return false;
+          return true;
+        });
+
+        // 篩選今日退房飯店
+        const checkoutHotels = state.hotels.filter(h => {
+          if (h.checkOut !== dayObj.date) return false;
+          if (state.filterBooker !== 'ALL' && h.booker !== state.filterBooker) return false;
+          if (state.filterCategory !== 'ALL' && state.filterCategory !== 'hotel') return false;
+          return true;
+        });
+
+        // 篩選當日時間軸行程並依時間排序
+        const dayItems = state.items
+          .filter(i => {
+            if (i.date !== dayObj.date) return false;
+            if (state.filterBooker !== 'ALL' && i.booker !== state.filterBooker) return false;
+            if (state.filterCategory !== 'ALL' && i.category !== state.filterCategory) return false;
+            return true;
+          })
+          .sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+
+        // 若在「全部總覽」且有開啟篩選時，跳過完全無符合項目的日期
+        const isFiltered = state.filterBooker !== 'ALL' || state.filterCategory !== 'ALL';
+        if (state.selectedDate === 'ALL' && isFiltered && activeHotels.length === 0 && checkoutHotels.length === 0 && dayItems.length === 0) {
+          return;
+        }
+
+        html += `
+          <section class="animate-fade-in">
+            <!-- 日期標題列 -->
+            <div class="flex items-center justify-between mb-3.5 pb-2 border-b border-borderWarm">
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-serif text-xl sm:text-2xl font-bold text-midnight">${dayObj.shortLabel}</span>
+                <span class="text-sm font-medium text-mist">週${dayObj.weekday}</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded-md bg-parchment text-midnight/70">Day ${dayObj.dayNum}</span>
+              </div>
+              <button type="button" data-quick-add="${dayObj.date}" class="quick-add-btn text-xs font-medium text-bronze hover:text-midnight transition flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-bronzeLight/60">
+                <span>＋ 新增此日行程</span>
+              </button>
+            </div>
+
+            <!-- 今日退房提示標籤 -->
+            ${checkoutHotels.length > 0 ? `
+              <div class="flex flex-wrap gap-2 mb-3">
+                ${checkoutHotels.map(h => `
+                  <button type="button" data-edit-hotel="${h.id}" class="edit-hotel-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-parchment/80 border border-borderWarm text-xs text-midnight/80 hover:border-bronze transition">
+                    <span>🧳</span>
+                    <span>今日退房：<strong class="text-midnight">${escapeHtml(h.name)}</strong></span>
+                    <span class="text-mist">(${escapeHtml(h.booker)})</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <!-- 當晚住宿置頂卡片（跨日自動同步） -->
+            ${activeHotels.length > 0 ? `
+              <div class="space-y-2.5 mb-5">
+                ${activeHotels.map(h => {
+                  const totalNights = getNightsCount(h.checkIn, h.checkOut);
+                  const currentNight = getNightIndex(dayObj.date, h.checkIn);
+                  return `
+                    <div class="bg-white rounded-2xl border border-bronze/35 shadow-sm overflow-hidden">
+                      <div class="bg-bronzeLight/60 px-4 py-2 border-b border-bronze/20 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 text-xs font-semibold text-midnight">
+                          <span>🏨 當晚住宿</span>
+                          <span class="px-2 py-0.5 rounded-full bg-white text-bronze border border-bronze/25">
+                            ${getDateShort(h.checkIn)} – ${getDateShort(h.checkOut)} · 第 ${currentNight}/${totalNights} 晚
+                          </span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs px-2.5 py-0.5 rounded-full bg-midnight text-cream font-medium">預訂人：${escapeHtml(h.booker)}</span>
+                          <button type="button" data-edit-hotel="${h.id}" class="edit-hotel-trigger text-xs text-mist hover:text-midnight underline">編輯</button>
+                        </div>
+                      </div>
+                      <div class="p-4">
+                        <h3 class="font-serif text-base sm:text-lg font-bold text-midnight">${escapeHtml(h.name)}</h3>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-1.5 text-xs text-mist">
+                          ${h.bookingCode ? `<span>🔖 ${escapeHtml(h.bookingCode)}</span>` : ''}
+                          ${h.address ? `<span>📍 ${escapeHtml(h.address)}</span>` : ''}
+                        </div>
+                        ${h.notes ? `<p class="mt-2 text-sm text-midnight/80 whitespace-pre-line leading-relaxed bg-cream/70 p-2.5 rounded-xl border border-borderWarm/60">${linkifyText(h.notes)}</p>` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            <!-- 垂直時間軸行程 -->
+            ${dayItems.length > 0 ? `
+              <div class="relative pl-10 space-y-3.5">
+                <div class="timeline-line"></div>
+                ${dayItems.map(item => {
+                  const meta = CATEGORY_META[item.category] || CATEGORY_META.other;
+                  return `
+                    <div class="relative group">
+                      <!-- 時間軸節點 -->
+                      <div class="absolute -left-10 top-3.5 w-10 flex justify-center">
+                        <div class="w-3.5 h-3.5 rounded-full bg-white border-[2.5px] border-bronze shadow-xs group-hover:scale-110 transition"></div>
+                      </div>
+
+                      <!-- 行程卡片 -->
+                      <div class="bg-white rounded-2xl border border-borderWarm p-4 shadow-xs hover:border-bronze/60 transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-serif text-sm font-bold text-midnight bg-cream px-2.5 py-0.5 rounded-lg border border-borderWarm">
+                              ${item.time ? escapeHtml(item.time) : '全天'}
+                            </span>
+                            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full border ${meta.badgeClass}">
+                              ${meta.icon} ${meta.label}
+                            </span>
+                          </div>
+                          <div class="flex items-center gap-2">
+                            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-parchment text-midnight">
+                              預訂人：${escapeHtml(item.booker)}
+                            </span>
+                            <button type="button" data-edit-item="${item.id}" class="edit-item-trigger text-xs text-mist hover:text-midnight px-2 py-0.5 rounded-md hover:bg-cream transition">
+                              編輯
+                            </button>
+                          </div>
+                        </div>
+
+                        <h4 class="text-base font-semibold text-midnight">${escapeHtml(item.title)}</h4>
+                        ${item.details ? `
+                          <p class="mt-1.5 text-sm text-mist whitespace-pre-line leading-relaxed">${linkifyText(item.details)}</p>
+                        ` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="text-xs text-mist/80 italic py-3 pl-2">
+                此日尚無時間軸行程安排
+              </div>
+            `}
+          </section>
+        `;
+      });
+
+      if (!html) {
+        html = `
+          <div class="bg-white rounded-2xl border border-borderWarm p-10 text-center text-mist">
+            <p class="text-sm">沒有符合目前篩選條件的行程。</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      // 綁定卡片內的按鈕事件
+      container.querySelectorAll('.quick-add-btn').forEach(btn => {
+        btn.addEventListener('click', () => openFormModal('item', null, btn.dataset.quickAdd));
+      });
+      container.querySelectorAll('.edit-item-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.items.find(i => i.id === btn.dataset.editItem);
+          if (item) openFormModal('item', item);
+        });
+      });
+      container.querySelectorAll('.edit-hotel-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const hotel = state.hotels.find(h => h.id === btn.dataset.editHotel);
+          if (hotel) openFormModal('hotel', hotel);
+        });
+      });
+    }
+
+    // ==========================================
+    // 7. 新增 / 編輯 Modal 互動邏輯
+    // ==========================================
+    function populateDateSelects() {
+      const itemDate = document.getElementById('item-date');
+      const checkIn = document.getElementById('hotel-checkin');
+      const checkOut = document.getElementById('hotel-checkout');
+
+      const tripOptions = TRIP_DATES.map(d => `<option value="${d.date}">${d.fullLabel} (Day ${d.dayNum})</option>`).join('');
+      const outOptions = CHECKOUT_DATES.map(d => `<option value="${d.date}">${d.fullLabel}</option>`).join('');
+
+      itemDate.innerHTML = tripOptions;
+      checkIn.innerHTML = tripOptions;
+      checkOut.innerHTML = outOptions;
+    }
+
+    function setCategoryPicker(cat) {
+      document.getElementById('item-category').value = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = `cat-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-xs font-medium transition ${
+          active
+            ? 'bg-midnight text-cream border-midnight shadow-xs'
+            : 'bg-cream/60 text-midnight border-borderWarm hover:border-bronze'
+        }`;
+      });
+    }
+
+    function switchFormType(type) {
+      document.getElementById('edit-mode-type').value = type;
+      const tabItem = document.getElementById('tab-item');
+      const tabHotel = document.getElementById('tab-hotel');
+      const fieldsItem = document.getElementById('fields-item');
+      const fieldsHotel = document.getElementById('fields-hotel');
+
+      if (type === 'item') {
+        tabItem.className = 'py-2 text-sm font-medium rounded-lg transition bg-midnight text-cream shadow-xs';
+        tabHotel.className = 'py-2 text-sm font-medium rounded-lg transition text-mist hover:text-midnight';
+        fieldsItem.classList.remove('hidden');
+        fieldsHotel.classList.add('hidden');
+      } else {
+        tabHotel.className = 'py-2 text-sm font-medium rounded-lg transition bg-midnight text-cream shadow-xs';
+        tabItem.className = 'py-2 text-sm font-medium rounded-lg transition text-mist hover:text-midnight';
+        fieldsHotel.classList.remove('hidden');
+        fieldsItem.classList.add('hidden');
+      }
+    }
+
+    function renderBookerQuickPicks() {
+      const container = document.getElementById('booker-quick-picks');
+      const bookers = getAllBookers();
+      if (bookers.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML = `<span class="text-[11px] text-mist self-center mr-1">快捷選擇：</span>` +
+        bookers.map(b => `
+          <button type="button" class="booker-chip text-xs px-2.5 py-1 rounded-full bg-cream border border-borderWarm text-midnight hover:border-bronze hover:bg-bronzeLight/60 transition">${escapeHtml(b)}</button>
+        `).join('');
+
+      container.querySelectorAll('.booker-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('entry-booker').value = btn.textContent;
+        });
+      });
+    }
+
+    function openFormModal(type = 'item', existingData = null, prefillDate = null) {
+      const modal = document.getElementById('modal-form');
+      const formErr = document.getElementById('form-error');
+      formErr.classList.add('hidden');
+
+      document.getElementById('entry-form').reset();
+      renderBookerQuickPicks();
+
+      const defaultDate = prefillDate || (state.selectedDate !== 'ALL' ? state.selectedDate : '2027-01-17');
+
+      if (existingData) {
+        document.getElementById('modal-form-title').textContent = type === 'hotel' ? '編輯跨日飯店住宿' : '編輯行程安排';
+        document.getElementById('edit-id').value = existingData.id;
+        document.getElementById('form-type-tabs').classList.add('hidden');
+        document.getElementById('btn-delete-entry').classList.remove('hidden');
+        switchFormType(type);
+
+        if (type === 'item') {
+          document.getElementById('item-date').value = existingData.date;
+          document.getElementById('item-time').value = existingData.time || '';
+          setCategoryPicker(existingData.category || 'activity');
+          document.getElementById('item-title').value = existingData.title || '';
+          document.getElementById('item-details').value = existingData.details || '';
+          document.getElementById('entry-booker').value = existingData.booker || '';
+        } else {
+          document.getElementById('hotel-checkin').value = existingData.checkIn;
+          document.getElementById('hotel-checkout').value = existingData.checkOut;
+          document.getElementById('hotel-name').value = existingData.name || '';
+          document.getElementById('hotel-code').value = existingData.bookingCode || '';
+          document.getElementById('hotel-address').value = existingData.address || '';
+          document.getElementById('hotel-notes').value = existingData.notes || '';
+          document.getElementById('entry-booker').value = existingData.booker || '';
+        }
+      } else {
+        document.getElementById('modal-form-title').textContent = '新增行程安排';
+        document.getElementById('edit-id').value = '';
+        document.getElementById('form-type-tabs').classList.remove('hidden');
+        document.getElementById('btn-delete-entry').classList.add('hidden');
+        switchFormType(type);
+
+        document.getElementById('item-date').value = defaultDate;
+        setCategoryPicker('activity');
+
+        document.getElementById('hotel-checkin').value = defaultDate;
+        // 預設退房日為入住日的隔天
+        const idx = CHECKOUT_DATES.findIndex(d => d.date === defaultDate);
+        document.getElementById('hotel-checkout').value = CHECKOUT_DATES[Math.min(idx + 1, CHECKOUT_DATES.length - 1)].date;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFormModal() {
+      const modal = document.getElementById('modal-form');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 8. 匯出完整行程表（PDF / CSV / LINE 純文字）
+    // ==========================================
+    function buildExportRows() {
+      const rows = [];
+      TRIP_DATES.forEach(d => {
+        // 當晚飯店
+        const hotels = state.hotels.filter(h => d.date >= h.checkIn && d.date < h.checkOut);
+        hotels.forEach(h => {
+          const total = getNightsCount(h.checkIn, h.checkOut);
+          const idx = getNightIndex(d.date, h.checkIn);
+          const noteParts = [h.bookingCode, h.address, h.notes].filter(Boolean).join(' | ');
+          rows.push({
+            date: `${d.fullLabel} (Day ${d.dayNum})`,
+            time: '當晚住宿',
+            category: '飯店住宿',
+            title: `${h.name} (${getDateShort(h.checkIn)}–${getDateShort(h.checkOut)} 第${idx}/${total}晚)`,
+            details: noteParts,
+            booker: h.booker || ''
+          });
+        });
+
+        // 當日行程
+        const items = state.items
+          .filter(i => i.date === d.date)
+          .sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+
+        items.forEach(i => {
+          const meta = CATEGORY_META[i.category] || CATEGORY_META.other;
+          rows.push({
+            date: `${d.fullLabel} (Day ${d.dayNum})`,
+            time: i.time || '全天',
+            category: meta.label,
+            title: i.title,
+            details: i.details || '',
+            booker: i.booker || ''
+          });
+        });
+      });
+      return rows;
+    }
+
+    function generateExportTableHtml() {
+      const rows = buildExportRows();
+      if (rows.length === 0) {
+        return `<p class="text-center text-mist py-10 text-sm">目前尚無行程資料可匯出。</p>`;
+      }
+
+      return `
+        <div class="mb-4 text-center">
+          <h1 class="font-serif text-2xl font-bold text-midnight">2027 東歐冬日旅行完整行程表</h1>
+          <p class="text-xs text-mist mt-1">日期：2027/01/17（日）– 2027/01/31（日） · 共 ${state.items.length} 項行程 · ${state.hotels.length} 筆住宿</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-cream border-y border-borderWarm text-midnight text-xs">
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">日期</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">時間</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">類別</th>
+                <th class="py-2.5 px-3 font-semibold">項目內容</th>
+                <th class="py-2.5 px-3 font-semibold">備註 / 訂位資訊</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">預訂人</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-borderWarm/70">
+              ${rows.map(r => `
+                <tr class="print-break-inside-avoid ${r.category === '飯店住宿' ? 'bg-bronzeLight/35' : ''}">
+                  <td class="py-2.5 px-3 whitespace-nowrap font-medium text-midnight text-xs">${escapeHtml(r.date)}</td>
+                  <td class="py-2.5 px-3 whitespace-nowrap text-xs font-medium text-midnight">${escapeHtml(r.time)}</td>
+                  <td class="py-2.5 px-3 whitespace-nowrap text-xs text-mist">${escapeHtml(r.category)}</td>
+                  <td class="py-2.5 px-3 font-medium text-midnight">${escapeHtml(r.title)}</td>
+                  <td class="py-2.5 px-3 text-xs text-mist whitespace-pre-line">${escapeHtml(r.details)}</td>
+                  <td class="py-2.5 px-3 whitespace-nowrap text-xs font-medium text-midnight">${escapeHtml(r.booker)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openExportModal() {
+      const tableHtml = generateExportTableHtml();
+      document.getElementById('export-table-preview').innerHTML = tableHtml;
+      document.getElementById('print-export-area').innerHTML = tableHtml;
+      const modal = document.getElementById('modal-export');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function downloadCsv() {
+      const rows = buildExportRows();
+      if (rows.length === 0) {
+        showToast('尚無資料可下載');
+        return;
+      }
+      const headers = ['日期', '時間', '類別', '項目內容', '備註資訊', '預訂人'];
+      const csvEscape = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+      const lines = [
+        headers.map(csvEscape).join(','),
+        ...rows.map(r => [r.date, r.time, r.category, r.title, r.details, r.booker].map(csvEscape).join(','))
+      ];
+      // 加入 UTF-8 BOM 確保 Excel 開啟繁體中文不亂碼
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '2027東歐行程表_0117-0131.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載 CSV 行程表');
+    }
+
+    function copyLineText() {
+      let lines = ['✈️ 2027 東歐旅行完整行程表 (1/17–1/31)', '━━━━━━━━━━━━━━━━━━━━'];
+
+      TRIP_DATES.forEach(d => {
+        const hotels = state.hotels.filter(h => d.date >= h.checkIn && d.date < h.checkOut);
+        const items = state.items
+          .filter(i => i.date === d.date)
+          .sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+
+        if (hotels.length === 0 && items.length === 0) return;
+
+        lines.push(`\n📅 ${d.fullLabel} (Day ${d.dayNum})`);
+        hotels.forEach(h => {
+          lines.push(`🏨 住宿：${h.name} [預訂：${h.booker}]`);
+          if (h.bookingCode) lines.push(`   代號：${h.bookingCode}`);
+        });
+        items.forEach(i => {
+          const meta = CATEGORY_META[i.category] || CATEGORY_META.other;
+          lines.push(`${meta.icon} ${i.time || '全天'} ${i.title} [預訂：${i.booker}]`);
+          if (i.details) lines.push(`   備註：${i.details.replace(/\n/g, ' / ')}`);
+        });
+      });
+
+      const text = lines.join('\n');
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製文字行程表，可直接貼到 LINE 群組！');
+      } catch (err) {
+        showToast('複製失敗，請手動選取表格內容');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==========================================
+    // 9. 事件監聽綁定
+    // ==========================================
+    function bindEvents() {
+      populateDateSelects();
+
+      // 頂部按鈕
+      document.getElementById('btn-open-add').addEventListener('click', () => openFormModal('item'));
+      document.getElementById('btn-open-export').addEventListener('click', openExportModal);
+
+      // 篩選器
+      document.getElementById('filter-booker').addEventListener('change', (e) => {
+        state.filterBooker = e.target.value;
+        renderAll();
+      });
+      document.getElementById('filter-category').addEventListener('change', (e) => {
+        state.filterCategory = e.target.value;
+        renderAll();
+      });
+      document.getElementById('btn-reset-filter').addEventListener('click', () => {
+        state.filterBooker = 'ALL';
+        state.filterCategory = 'ALL';
+        document.getElementById('filter-category').value = 'ALL';
+        renderAll();
+      });
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        showConfirm('清空所有行程資料', '確定要刪除目前所有的行程與跨日飯店嗎？此操作會同步清除群組所有人的畫面且無法復原。', clearAllData);
+      });
+
+      // 表單 Modal 控制
+      document.getElementById('btn-close-form').addEventListener('click', closeFormModal);
+      document.getElementById('btn-cancel-form').addEventListener('click', closeFormModal);
+      document.getElementById('tab-item').addEventListener('click', () => switchFormType('item'));
+      document.getElementById('tab-hotel').addEventListener('click', () => switchFormType('hotel'));
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => setCategoryPicker(btn.dataset.cat));
+      });
+
+      // 入住日期變動時，自動調整退房日期確保晚於入住日
+      document.getElementById('hotel-checkin').addEventListener('change', (e) => {
+        const inDate = e.target.value;
+        const outSelect = document.getElementById('hotel-checkout');
+        if (outSelect.value <= inDate) {
+          const idx = CHECKOUT_DATES.findIndex(d => d.date === inDate);
+          outSelect.value = CHECKOUT_DATES[Math.min(idx + 1, CHECKOUT_DATES.length - 1)].date;
+        }
+      });
+
+      // 表單送出
+      document.getElementById('entry-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formErr = document.getElementById('form-error');
+        formErr.classList.add('hidden');
+
+        const modeType = document.getElementById('edit-mode-type').value;
+        const editId = document.getElementById('edit-id').value || null;
+        const booker = document.getElementById('entry-booker').value.trim();
+
+        if (!booker) {
+          formErr.textContent = '請填寫預訂人或負責人名字，方便群組核對。';
+          formErr.classList.remove('hidden');
+          return;
+        }
+
+        const submitBtn = document.getElementById('btn-submit-form');
+        submitBtn.disabled = true;
+        submitBtn.textContent = '儲存中...';
+
+        try {
+          if (modeType === 'item') {
+            const title = document.getElementById('item-title').value.trim();
+            if (!title) {
+              throw new Error('請填寫項目名稱。');
+            }
+            await saveItem({
+              date: document.getElementById('item-date').value,
+              time: document.getElementById('item-time').value,
+              category: document.getElementById('item-category').value,
+              title,
+              details: document.getElementById('item-details').value.trim(),
+              booker
+            }, editId);
+            showToast(editId ? '已更新行程安排' : '已新增行程安排');
+          } else {
+            const checkIn = document.getElementById('hotel-checkin').value;
+            const checkOut = document.getElementById('hotel-checkout').value;
+            const name = document.getElementById('hotel-name').value.trim();
+            if (!name) {
+              throw new Error('請填寫飯店名稱。');
+            }
+            if (checkOut <= checkIn) {
+              throw new Error('退房日期必須晚於入住日期。');
+            }
+            await saveHotel({
+              checkIn,
+              checkOut,
+              name,
+              bookingCode: document.getElementById('hotel-code').value.trim(),
+              address: document.getElementById('hotel-address').value.trim(),
+              notes: document.getElementById('hotel-notes').value.trim(),
+              booker
+            }, editId);
+            showToast(editId ? '已更新跨日飯店（所有關聯日期同步）' : '已新增跨日飯店住宿');
+          }
+          closeFormModal();
+        } catch (err) {
+          formErr.textContent = err.message || '儲存失敗，請稍後再試。';
+          formErr.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '儲存安排';
+        }
+      });
+
+      // 刪除單筆
+      document.getElementById('btn-delete-entry').addEventListener('click', () => {
+        const editId = document.getElementById('edit-id').value;
+        const modeType = document.getElementById('edit-mode-type').value;
+        if (!editId) return;
+
+        const msg = modeType === 'hotel'
+          ? '確定要刪除這筆跨日飯店嗎？所有關聯日期的住宿顯示都會同步移除。'
+          : '確定要刪除這筆行程安排嗎？';
+
+        showConfirm('確認刪除', msg, async () => {
+          if (modeType === 'hotel') {
+            await deleteHotel(editId);
+          } else {
+            await deleteItem(editId);
+          }
+          closeFormModal();
+          showToast('已刪除該筆紀錄');
+        });
+      });
+
+      // 匯出 Modal 控制
+      document.getElementById('btn-close-export').addEventListener('click', () => {
+        document.getElementById('modal-export').classList.add('hidden');
+        document.getElementById('modal-export').classList.remove('flex');
+      });
+      document.getElementById('btn-copy-text').addEventListener('click', copyLineText);
+      document.getElementById('btn-download-csv').addEventListener('click', downloadCsv);
+      document.getElementById('btn-print-pdf').addEventListener('click', () => window.print());
+    }
+
+    // 啟動應用程式
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
